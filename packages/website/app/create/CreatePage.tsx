@@ -52,7 +52,7 @@ const FoldGameVideo = ({ name, thumbnailUrl, videoUrl, onPlay }: { name: string,
     return (
         <button type="button" aria-label={isVideoShowing ? `Pause ${name}` : `Play ${name}`} className="create-fold-game" onClick={toggleVideo}>
             <video ref={videoRef} src={videoUrl} preload="none" playsInline={true} aria-hidden={true} className="absolute inset-0 size-full object-cover" onPlay={(event) => onPlay(event.currentTarget)} onPlaying={() => setIsVideoShowing(true)} onPause={() => setIsVideoShowing(false)} />
-            <GameThumbnailImage name={name} thumbnailUrl={thumbnailUrl} sizes="(max-width: 560px) 50vw, 372px" className={isVideoShowing ? 'transition-opacity duration-500 opacity-0' : 'transition-opacity duration-500'} isHighPriority={true} />
+            <GameThumbnailImage name={name} thumbnailUrl={thumbnailUrl} sizes="(max-width: 560px) 50vw, 273px" className={isVideoShowing ? 'transition-opacity duration-500 opacity-0' : 'transition-opacity duration-500'} isHighPriority={true} />
             <span aria-hidden={true} className="create-fold-game-control">{isVideoShowing ? <Pause className="size-3.5 fill-current" /> : <Play className="size-3.5 translate-x-px fill-current" />}</span>
         </button>
     )
@@ -124,6 +124,7 @@ export function CreatePage({
         }
     }
 
+    // Restore the original headline, video examples, and prompt together above the game lists.
     return (
         <main>
             {/* ── Above the fold ── */}
@@ -132,9 +133,13 @@ export function CreatePage({
             <section className={foldClassName}>
                 {/* The mark's element is only as big as the K itself now, with none of the empty
                     square around it, so the gap below has to make up what that used to provide. */}
-                <h1 className="create-headline text-balance">
-                    What are we building today?
+                <h1 className="create-headline">
+                    Make multiplayer<br />games without coding.
                 </h1>
+                {/* Game thumbnails, each fading in once its picture has loaded. */}
+                <div className="create-fold-games">
+                    {FOLD_GAMES.map((game) => <FoldGameVideo key={game.gameId} name={game.name} thumbnailUrl={game.thumbnailUrl} videoUrl={game.videoUrl} onPlay={pauseOtherFoldVideo} />)}
+                </div>
 
                 {/* Chat box */}
                 <CreateGamePrompt
@@ -145,14 +150,6 @@ export function CreatePage({
                     onSubmit={startCreatingGame}
                 />
                 {createError && <p className="mt-3 text-sm text-red-600" role="alert">{createError}</p>}
-            </section>
-
-            {/* Game thumbnails, each fading in once its picture has loaded. */}
-            <section className="create-fold-games-section">
-                <div className="create-fold-games">
-                    {FOLD_GAMES.map((game) => <FoldGameVideo key={game.gameId} name={game.name} thumbnailUrl={game.thumbnailUrl} videoUrl={game.videoUrl} onPlay={pauseOtherFoldVideo} />)}
-                </div>
-                <h2 className="create-fold-games-title text-balance">See what people are making.</h2>
             </section>
 
             {/* ── Play a game section ── */}

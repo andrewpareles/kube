@@ -156,7 +156,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 }
 
 /* The homepage's text and working composer occupy the same space as the approved preview. */
-.create-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - var(--site-header-height)); padding: 64px var(--site-gutter); text-align: center; }
+.create-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: clamp(520px, calc(100svh - 240px), 800px); padding: 64px var(--site-gutter); text-align: center; }
 /* Above the fold the homepage sits in a game's sky. A layer behind the hero runs from the top of the page, behind the
    header, down to the fold: blue at the top lightening towards the horizon, with soft white clouds drifting across it.
    It reaches a little past the fold and fades out into the white page there, so it does not stop short above the games.
@@ -218,8 +218,7 @@ body:has(.create-hero, .site-backdrop-page, .plans-page) .site-body::before { co
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Cfilter id='c' x='0' y='0' width='1200' height='700' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0028 0.006' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.66'/%3E%3C/filter%3E%3Crect width='1200' height='700' filter='url%28%23c%29'/%3E%3C/svg%3E") 0 0 / 300% auto,
     linear-gradient(to bottom, #7aa1e6, #93b6eb 55%, #b2cdef 85%, #bcd5f0);
 }
-/* TODO: AI-PICKED-VALUE: The headline is 36px, 28px on phones, so the box under it is what stands out. */
-.create-headline { font-size: 36px; font-weight: 590; line-height: 1.02; letter-spacing: -.045em; }
+.create-headline { font-size: clamp(46px, 4.9vw, 70px); font-weight: 590; line-height: 1.02; letter-spacing: -.067em; }
 /* A soft white glow behind the headline, over the sky, fading out far past the text. The headline is its own layer, so the
    glow sits above the sky and under the words. */
 /* TODO: AI-PICKED-VALUE: The glow reaches 80% of the headline's width past each side and 160% of its height above and below,
@@ -228,15 +227,14 @@ body:has(.create-hero, .site-backdrop-page, .plans-page) .site-body::before { co
 /* The glow reaches up behind the header, so like the clouds it is drawn as its own layer. Without that, Safari on iPhone cut
    it off at the bottom of the header, which left the header looking like a darker band over the sky. */
 .create-headline::before { content: ''; position: absolute; z-index: -1; inset: -160% -80%; background: radial-gradient(closest-side, #fff 28%, rgb(255 255 255 / 0)); pointer-events: none; will-change: transform; }
-/* TODO: AI-PICKED-VALUE: The box sits 40px under the headline, 28px on phones. */
-.create-composer-group { position: relative; width: 100%; max-width: 650px; margin-top: 40px; }
-/* Game thumbnails in a row below the fold, with the end ones tipped outwards. */
-/* TODO: AI-PICKED-VALUE: The section has 48px above the row and 96px below its title (56px on phones), so the title reads as the
-   row's and All Games starts a new section. The title is 36px (28px on phones), the same as the headline, 44px under the row (32px on phones). The row is up to 1200px wide, each thumbnail is 31% of it, and they are 16px apart.
+/* TODO: AI-PICKED-VALUE: The box covers the bottom 20px of the game thumbnails' row, so even the raised middle one tucks
+   under it. */
+.create-composer-group { position: relative; width: 100%; max-width: 650px; margin-top: -20px; }
+/* Game thumbnails in a row in the gap between the headline and the box, tucked behind the box, with the end ones tipped
+   outwards. The row is wider than the box, so on big screens they grow past its ends. */
+/* TODO: AI-PICKED-VALUE: The row is up to 880px wide with 64px above it, each thumbnail is 31% of it, and they are 16px apart.
    The end ones tip 6 degrees. They fade in over 0.6 seconds each, 150ms apart from left to right. */
-.create-fold-games-section { display: flex; flex-direction: column; align-items: center; padding: 48px var(--site-gutter) 96px; text-align: center; }
-.create-fold-games-title { margin-top: 44px; font-size: 36px; font-weight: 590; line-height: 1.08; letter-spacing: -.045em; }
-.create-fold-games { --fold-game-width: 31%; --fold-game-tilt: 6deg; display: flex; justify-content: center; gap: 16px; width: 100%; max-width: 1200px; }
+.create-fold-games { --fold-game-width: 31%; --fold-game-tilt: 6deg; display: flex; justify-content: center; gap: 16px; width: 100%; max-width: 880px; margin-top: 64px; }
 .create-fold-game { position: relative; flex-shrink: 0; width: var(--fold-game-width); aspect-ratio: var(--game-thumbnail-ratio); overflow: hidden; border-radius: 10px; box-shadow: 0 14px 30px -14px #15241459; transition: scale .2s; }
 /* A shiny edge drawn over the picture, bright at the top left corner and fading out towards the bottom right. The fade fills
    the whole thumbnail, and the mask cuts away all of it except a thin ring along the edge. */
@@ -261,13 +259,17 @@ body:has(.create-hero, .site-backdrop-page, .plans-page) .site-body::before { co
 .create-fold-game:nth-child(2) { animation-delay: .15s; }
 .create-fold-game:nth-child(3) { animation-delay: .3s; }
 @media (prefers-reduced-motion: reduce) { .create-fold-game:has([aria-busy='false']) { animation: none; } }
-/* TODO: AI-PICKED-VALUE: A 1.5px white border that gives the box a crisp edge against the sky, a soft inner shadow along the top inside edge, a grey shadow kept close under the box, 15px text (16px on phones, so iPhones don't zoom in on it) and two lines of minimum height. While the box has the cursor a soft blue ring shows around it and a blue glow under it. */
+/* TODO: AI-PICKED-VALUE: A 1.5px white border that gives the box a crisp edge against the sky, a soft inner shadow along the top inside edge, a grey shadow kept close under the box so it stays off the suggestions, 17px text and a 72px minimum height. While the box has the cursor a soft blue ring shows around it and a blue glow under it. */
 .create-composer { overflow: hidden; cursor: text; text-align: left; background: #fff; border: 1.5px solid #fff; border-radius: 20px; box-shadow: inset 0 2px 6px -2px #15241424, 0 0 0 4px transparent, 0 10px 22px -10px #15241430, 0 18px 48px -22px #15241426; transition: border-color .15s, box-shadow .15s; }
 .create-composer:focus-within { box-shadow: inset 0 2px 6px -2px #15241424, 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent), 0 10px 24px -8px #336dff40, 0 20px 56px -18px #336dff38; }
-.create-composer textarea { display: block; width: 100%; min-height: calc(2lh + 6px); field-sizing: content; resize: none; outline: none; background: transparent; padding: 0 4px 6px 0; font-size: 15px; line-height: 1.55; }
+.create-composer textarea { display: block; width: 100%; min-height: 72px; field-sizing: content; resize: none; outline: none; background: transparent; padding: 0 4px 6px 0; font-size: 17px; line-height: 1.55; }
 .create-composer .site-button { gap: 19px; padding: 11px 14px; font-size: 12px; transition: background .15s, opacity .2s; }
 .create-composer .site-button:disabled { background: #e9ece7; color: #64705f; opacity: 1; transition: opacity .2s; }
 .create-composer .site-button[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+/* TODO: AI-PICKED-VALUE: The original small chips, on white with a white border and darker text so they read against the sky. */
+.create-suggestions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.create-suggestions button { display: inline-flex; gap: 10px; padding: 5px 8px; border: 1px solid #fff; border-radius: 6px; background: rgb(255 255 255 / .75); color: color-mix(in srgb, var(--foreground) 70%, transparent); font-size: 9.5px; transition: color .15s; }
+.create-suggestions button:hover { color: var(--foreground); }
 /* The gap under the All Games button matches the 56px under the My Games button. */
 .create-games { padding-top: 22px; padding-bottom: 56px; }
 
@@ -362,21 +364,22 @@ body:not(:has(.site-header)) .site-backdrop-page { min-height: 100svh; }
   .site-header-brand .site-brand { display: none; }
   .site-login { padding: 8px 10px; }
   .site-page { padding-bottom: 48px; }
-  .create-hero { padding-top: 48px; padding-bottom: 48px; }
-  .create-headline { font-size: 28px; line-height: 1.08; }
+  .create-hero { min-height: clamp(480px, calc(100svh - 230px), 800px); padding-top: 48px; padding-bottom: 48px; }
+  .create-headline { font-size: clamp(30px, 8.8vw, 46px); letter-spacing: -.064em; line-height: 1.08; }
   /* TODO: AI-PICKED-VALUE: On phones the glow behind every other page's header reaches 80% of its headline's height above and
      below it and 20% of its width past each side, instead of 160% and 80% on bigger screens, so it no longer washes over the header
      and the whole width of the screen. */
+  .create-headline::before { inset: -80% -20%; }
   .site-body::before { font-size: clamp(30px, 8.8vw, 46px); top: calc(48px - 2.16em * .8); width: calc(8.921em * 1.4); height: calc(2.16em * 2.6); }
   .create-composer { border-radius: 15px; }
   /* TODO: AI-PICKED-VALUE: On phones only two thumbnails fit, so only the last two show. The row reaches to 12px from
      the screen's edges, and the two fill it 12px apart, the same as their distance from the edges. Nothing is tipped. */
-  .create-fold-games { --fold-game-space: 12px; --fold-game-width: calc(50% - var(--fold-game-space) / 2); --fold-game-tilt: 0deg; gap: var(--fold-game-space); width: calc(100% + 2 * (var(--site-gutter) - var(--fold-game-space))); }
-  .create-composer-group { margin-top: 28px; }
-  .create-fold-games-section { padding-block: 40px 56px; }
-  .create-fold-games-title { margin-top: 32px; font-size: 28px; }
+  .create-fold-games { --fold-game-space: 12px; --fold-game-width: calc(50% - var(--fold-game-space) / 2); --fold-game-tilt: 0deg; gap: var(--fold-game-space); width: calc(100% + 2 * (var(--site-gutter) - var(--fold-game-space))); margin-top: 44px; }
+  .create-composer-group { margin-top: -8px; }
   .create-fold-game:not(:nth-last-child(-n + 2)) { display: none; }
-  .create-composer textarea { font-size: 16px; }
+  .create-composer textarea { min-height: 62px; font-size: 16px; }
+  /* Keep the two game ideas on phones so the suggestions fit in one row. */
+  .create-suggestions button:nth-child(n + 3) { display: none; }
   /* TODO: AI-PICKED-VALUE: Match the existing 13px navigation text for small mobile controls and footer links. */
   .create-composer .site-button, .site-footer { font-size: 13px; }
   .site-content-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -387,7 +390,7 @@ body:not(:has(.site-header)) .site-backdrop-page { min-height: 100svh; }
   .site-surface-card { padding: 22px; }
 }
 @media (min-width: 901px) and (max-height: 780px) {
-  .create-hero { padding-top: 48px; padding-bottom: 48px; }
+  .create-hero { min-height: clamp(480px, calc(100svh - 240px), 800px); padding-top: 48px; padding-bottom: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-shell *, .site-shell *::before, .site-shell *::after, .create-composer .site-button { scroll-behavior: auto; transition: none; }

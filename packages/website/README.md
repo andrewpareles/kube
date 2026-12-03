@@ -8,7 +8,7 @@ Same-page fragment links use Next's `Link`, including blog footnotes and the API
 
 Below 1024px, both header navigation groups move into the hamburger menu while account controls remain visible. The menu button and navigation visibility share one breakpoint in `app/site.css`. Desktop navigation links have 40px gaps, with 48px between groups and 24px between account controls.
 
-Capitalize every word in website page titles, section headings, and dialog titles, including short words such as A, An, Of, and To. Keep brand names, code identifiers, usernames, and creator-supplied game titles in their original casing. The homepage hero uses the approved sentence-case copy: “Make fun games.” The whole headline uses the normal text color with no forced line break.
+Capitalize every word in website page titles, section headings, and dialog titles, including short words such as A, An, Of, and To. Keep brand names, code identifiers, usernames, and creator-supplied game titles in their original casing. The create page hero says “Make multiplayer games without coding.” with a line break after “multiplayer.” Three clickable video previews sit above the prompt, and Freeze Tag, Zombie Survival, and Combine Genres suggestions underneath it fill an editable draft. At 560px and below, only Freeze Tag and Zombie Survival show, keeping the suggestions in one row. Hovering a suggestion darkens its text without changing its border.
 
 Game images and names align with their grid edges, so section headings, Explore Games links, and directory controls share the same left and right edges. Card hover padding extends outside those edges, with 30px between image columns.
 

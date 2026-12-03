@@ -3,6 +3,13 @@
 import { useEffect, useState, type KeyboardEvent, type RefObject } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
+// Examples fill the prompt so they can be edited before submission.
+const PROMPT_SUGGESTIONS = [
+    { label: 'Freeze Tag', prompt: 'Make freeze tag with powerups.' },
+    { label: 'Zombie Survival', prompt: 'Make a zombies vs humans game with guns.' },
+    { label: 'Combine Genres', prompt: 'Combine Subway Surfers and Flappy Bird.' },
+]
+
 const EXAMPLE_PROMPTS = [
     'freeze tag with powerups...',
     'a mix of Subway Surfers and Flappy Bird...',
@@ -161,6 +168,13 @@ export function CreateGamePrompt({
                     </div>
                 </div>
             </form>
+            <div className="create-suggestions" aria-label="Try a game idea">
+                {PROMPT_SUGGESTIONS.map((suggestion) => (
+                    <button key={suggestion.label} type="button" disabled={isSubmitting} onClick={() => { onInputChange(suggestion.prompt); textareaRef.current?.focus() }}>
+                        {suggestion.label} <span aria-hidden="true">↗</span>
+                    </button>
+                ))}
+            </div>
         </div>
     )
 }
