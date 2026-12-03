@@ -33,9 +33,10 @@ const nextConfig: NextConfig = {
     '/**': ['./lib/gen/profanity/profanity_bg.wasm'],
   },
   // The home page is the games page. Not permanent, since browsers keep a permanent redirect for good.
+  // The default destination is now /create; the redirect remains temporary.
   async redirects() {
     return [
-      { source: '/', destination: '/games', permanent: false },
+      { source: '/', destination: '/create', permanent: false },
       // The docs moved from /api/scripting to /docs. Browsers keep the #anchor across a redirect.
       { source: '/api', destination: '/docs', permanent: false },
       { source: '/api/scripting', destination: '/docs', permanent: false },
