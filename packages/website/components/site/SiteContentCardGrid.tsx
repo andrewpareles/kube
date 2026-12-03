@@ -37,6 +37,7 @@ const cardArtOfArtName: { [artName in SiteContentCardArtName]: ReactNode } = {
 
 export type SiteContentCard = {
     href: string
+    shouldOpenInNewTab: boolean
     title: string
     description: string
     imageUrl: string | null
@@ -55,7 +56,7 @@ export const SiteContentCardGrid = ({ cards }: { cards: SiteContentCard[] }) => 
 )
 
 const SiteContentCardLink = ({ card }: { card: SiteContentCard }) => (
-    <Link href={card.href} className="group site-content-card">
+    <Link href={card.href} target={card.shouldOpenInNewTab ? '_blank' : undefined} rel={card.shouldOpenInNewTab ? 'noreferrer noopener' : undefined} className="group site-content-card">
         <article>
             <div className="game-thumbnail">
                 {card.imageUrl === null ? (

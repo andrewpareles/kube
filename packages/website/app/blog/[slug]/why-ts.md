@@ -3,7 +3,7 @@ title: Why TypeScript?
 description: Why we made our scripting language TypeScript.
 isPublished: true
 date: 2026-08-17
-priority: 1
+priority: 2
 author_id: 17
 author_name: Andrew Pareles
 thumbnail_image_url: /blog/why-ts/thumbnail.svg
