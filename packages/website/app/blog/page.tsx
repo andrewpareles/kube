@@ -21,8 +21,8 @@ const BlogPage = async () => {
     const blogPosts = await getBlogPosts()
     // Priority 1 pins introductory posts, while the remaining posts form the development blog.
     const blogSections = [
-        { title: 'Pinned', posts: blogPosts.filter((blogPost) => blogPost.priority === 1) },
         { title: 'Dev Blog', posts: blogPosts.filter((blogPost) => blogPost.priority !== 1) },
+        { title: 'Pinned', posts: blogPosts.filter((blogPost) => blogPost.priority === 1) },
     ]
 
     return (
@@ -33,6 +33,7 @@ const BlogPage = async () => {
                     {blogSections.map((section) => {
                         const blogCards: SiteContentCard[] = section.posts.map((blogPost) => ({
                             href: `/blog/${blogPost.slug}`,
+                            shouldOpenInNewTab: false,
                             title: blogPost.title,
                             description: blogPost.description,
                             imageUrl: blogPost.thumbnailImageUrl,
@@ -45,6 +46,7 @@ const BlogPage = async () => {
                         if (section.title === 'Pinned') {
                             blogCards.push({
                                 href: `${GITHUB_URL}#readme`,
+                                shouldOpenInNewTab: true,
                                 title: 'GitHub',
                                 description: 'Kube is open source! View on GitHub.',
                                 imageUrl: null,

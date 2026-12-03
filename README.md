@@ -38,7 +38,7 @@ We cross-compile Kube to both the browser (to edit games) and as a native deskto
 
 The engine is built on QUIC datagrams (UDP) at 60 ticks a second.
 
-In fact, most of the netcode - [`server_networking.rs`](./crates/server/src/server_networking.rs) - was written by hand (the project was started before AI was good at networking and 3D)! Here's a deep dive [blog on networking](https://kube.new/blog/networking).
+The project was started before AI was good at networking and 3D, so a lot of the netcode ([`server_networking.rs`](./crates/server/src/server_networking.rs)) was structurally designed by hand and then optimized using AI. Here's a deep dive [blog on networking](https://kube.new/blog/networking).
 
 
 
