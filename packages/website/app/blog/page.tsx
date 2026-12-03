@@ -5,6 +5,7 @@ import { SiteContentCardGrid, type SiteContentCard } from '@/components/site/Sit
 import { getBlogPosts } from '@/lib/blog'
 import { getBreadcrumbJsonLd } from '@/lib/siteJsonLd'
 import { SITE_DEFAULT_IMAGE_ALT, SITE_DEFAULT_IMAGE_PATH, getSitePageMetadata } from '@/lib/siteMetadata'
+import { GITHUB_URL } from '@/lib/siteNavigation'
 
 export const dynamic = 'force-static'
 
@@ -39,6 +40,18 @@ const BlogPage = async () => {
                             artName: 'blog',
                             isUnpublished: !blogPost.isPublished,
                         }))
+
+                        // Keep the repository link with the introductions, outside the dated devlogs.
+                        if (section.title === 'Pinned') {
+                            blogCards.push({
+                                href: `${GITHUB_URL}#readme`,
+                                title: 'GitHub',
+                                description: 'Kube is open source! View on GitHub.',
+                                imageUrl: null,
+                                imageAlt: 'GitHub logo',
+                                artName: 'github',
+                            })
+                        }
 
                         return (
                             <section key={section.title}>

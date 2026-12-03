@@ -2,9 +2,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { restingLogoPreset } from '@/lib/kubeLogo/kubeLogoRender'
 import type { ReactNode } from 'react'
+import { FaGithub } from 'react-icons/fa'
 
 // Which drawing a card is given when it has no image of its own.
-export type SiteContentCardArtName = 'blog' | 'scripting' | 'ai'
+export type SiteContentCardArtName = 'blog' | 'scripting' | 'ai' | 'github'
 
 // -------------------------- The art on a card with no image --------------------------
 
@@ -30,6 +31,8 @@ const cardArtOfArtName: { [artName in SiteContentCardArtName]: ReactNode } = {
     ai: <CardArtStripes bandColor="#0c4a6e" stripeColor={restingLogoPreset.gradientEndColor} />,
     blog: <CardArtStripes bandColor="#111827" stripeColor={restingLogoPreset.glowColor} />,
     scripting: <CardArtStripes bandColor="#1e3a8a" stripeColor={restingLogoPreset.glowColor} />,
+    // TODO: AI-PICKED-VALUE: a 64px GitHub mark keeps the centered icon small within the thumbnail.
+    github: <div className="absolute inset-0 flex items-center justify-center"><FaGithub className="size-16 text-foreground" aria-hidden={true} /></div>,
 }
 
 export type SiteContentCard = {
